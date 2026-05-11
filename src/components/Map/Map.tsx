@@ -613,14 +613,14 @@ export default function Map() {
   };
 
   // --- DATABASE LOGIC ---
-  const fetchProperties = useCallback(async () => {
-    if (!supabase) return;
-    const { data, error } = await supabase.from('properties').select('*');
-    if (error) console.error('Fetch error:', error.message);
-    else setSavedProperties(data || []);
-  }, []);
+  // const fetchProperties = useCallback(async () => {
+  //   if (!supabase) return;
+  //   const { data, error } = await supabase.from('properties').select('*');
+  //   if (error) console.error('Fetch error:', error.message);
+  //   else setSavedProperties(data || []);
+  // }, []);
 
-  useEffect(() => { if (isLoaded) fetchProperties(); }, [isLoaded, fetchProperties]);
+  // useEffect(() => { if (isLoaded) fetchProperties(); }, [isLoaded, fetchProperties]);
 
   if (!isLoaded) return <div className="h-screen w-full flex items-center justify-center">Loading...</div>;
   // For Point/Marker Icon
